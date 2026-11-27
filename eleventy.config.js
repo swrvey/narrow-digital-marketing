@@ -14,6 +14,7 @@ export default function (eleventyConfig) {
   // ---- Static assets: copied as-is, no processing ------------------------
   eleventyConfig.addPassthroughCopy({ 'src/assets': 'assets' });
   eleventyConfig.addPassthroughCopy({ 'src/_headers': '_headers' });
+  eleventyConfig.addPassthroughCopy({ 'src/favicon.ico': 'favicon.ico' });
 
   // Rebuild the browser when CSS/JS change during `npm start`
   eleventyConfig.addWatchTarget('src/assets/css/');

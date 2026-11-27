@@ -62,9 +62,22 @@
     "name": "{{ site.name }}",
     "url": "{{ site.url }}",
     "email": "{{ site.email }}",
-    "telephone": "{{ site.phone }}",
+    "telephone": "{{ site.phoneHref }}",
     "image": "{{ site.url }}/assets/img/og-image.png",
-    "areaServed": "{{ site.serviceArea }}"
+    "logo": "{{ site.url }}/assets/img/apple-touch-icon.png",
+    "founder": { "@type": "Person", "name": "{{ site.owner }}" },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Yucaipa",
+      "addressRegion": "CA",
+      "addressCountry": "US"
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Yucaipa" },
+      { "@type": "City", "name": "Banning" },
+      { "@type": "Place", "name": "Inland Empire" }
+    ]{% if site.social and site.social.length %},
+    "sameAs": [{% for s in site.social %}"{{ s.url }}"{% if not loop.last %}, {% endif %}{% endfor %}]{% endif %}
   }
   </script>
 
